@@ -194,7 +194,7 @@ try:
         img = Image.fromarray(cv2.cvtColor(frame, cv2.COLOR_BGR2RGB))
         # img.save(os.path.join(pasta, "debug.png"))
         celula = img.crop(modo["celula_crop"])
-        celula.save("celula.png")
+        # celula.save("celula.png")
         celula_np = np.array(celula.convert("L"))
         _, celula_np = cv2.threshold(celula_np, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)
         celula_np = cv2.bitwise_not(celula_np)
@@ -214,8 +214,8 @@ try:
                 print("Erro no nome")
                 continue
             try:
-                # quantidade = int(quantidade.replace(',', ''))
-                # preco = int(preco.replace(',', ''))
+                quantidade = int(quantidade)
+                preco = int(preco)
                 total = quantidade * preco
                 data = date.fromisoformat(data)
                 if data > date(2026, 6, 27):
